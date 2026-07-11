@@ -1,0 +1,72 @@
+<?php
+
+return [
+    //Index
+    'homepage' => 'Homepage',
+    'module_name' => 'PROCENTRO',
+    'location' => 'SENA · Centro de Formación Agroindustrial · Regional Huila',
+    'module_function' => 'Módulo de Producción de Centro',
+    'module_description' => 'Plataforma para registrar, gestionar y hacer seguimiento a los
+        bienes y servicios generados por los aprendices del SENA La Angostura como parte de sus
+        proyectos productivos formativos.',
+    'log_in' => 'Iniciar sesión',
+    'learn_more' => 'Conocer más',
+    'production_areas' => 'Áreas de producción',
+    'productive_units' => 'Unidades productivas',
+    'practical_training' => 'Información práctica',
+    'whats_production' => 'Qué es la producción de Centro',
+    'whats_production_response' => 'La <strong>Producción de Centro</strong> se refiere a los
+        <strong>bienes y servicios</strong> generados por los <strong>aprendices</strong>
+        durante su formación, como resultado de <strong>proyectos productivos</strong> que
+        desarrollan para adquirir competencias. Estos productos o servicios pueden ser
+        <strong>vendidos a terceros o a otros centros</strong> de formación, generando
+        <strong>recursos</strong> que se reinvierten en la misma formación',
+    'glossary' => 'Glosario',
+    'cycle' => 'Ciclo virtuoso',
+    'cycle_description' => 'Los recursos generados se reinvierten en la formación de nuevos aprendices',
+    'management_question' => '¿Qué gestiona el módulo PROCENTRO?',
+    'production_record' => 'Registro de producción',
+    'production_record_description' => 'Consolida cantidades, unidades y valores por área productiva',
+    'goal_tracking' => 'Seguimiento de metas',
+    'goal_tracking_description' => 'Monitorea el Plan de Acción por área y unidad en tiempo real',
+    'point_sale' => 'Punto de venta',
+    'point_sale_description' => 'Gestiona las ventas al público de productos del centro',
+    'reports' => 'Reportes e informes',
+    'reports_description' => 'Genera reportes para la subdirección y coordinaciones',
+    'produc' => 'Genera reportes para la subdirección y coordinaciones',
+    'production_areas_description' => 'El centro cuenta con 5 áreas que generan bienes y servicios de
+    alta calidad bajo estándares BPA, BPP y BPM',
+    'livestock_area' => 'Área Pecuaria',
+    'units' => 'unidades',
+    'livestock_area_1' => 'Ganadería bovina - carne (BPG)',
+    'livestock_area_2' => 'Ganadería bovina - leche (BPP)',
+    'livestock_area_3' => 'Aves de postura y pollo de engorde',
+    'livestock_area_4' => 'Ovino - caprino',
+    'livestock_area_5' => 'Producción acuícola',
+    'agricultural_area' => 'Área Agrícola',
+    'agricultural_area_1' => 'Arroz paddy - cultivos semestrales',
+    'agricultural_area_2' => 'Cacao - cultivo agroforestal',
+    'agricultural_area_3' => 'Frutas: cítricos, mango, aguacate, piña',
+    'agricultural_area_4' => 'Hortalizas y viveros',
+    'agricultural_area_5' => 'Silo - maíz, sorgo, pasto y tamo de arroz',
+    'agroindustrial_area' => 'Área Agroindustrial',
+    'agroindustrial_area_1' => 'Productos lácteos (BPM)',
+    'agroindustrial_area_2' => 'Productos cárnicos',
+    'agroindustrial_area_3' => 'Panificación artesanal',
+    'agroindustrial_area_4' => 'Derivados Fruver',
+    'agroindustrial_area_5' => 'Café tostado + Estación de Café',
+    'technological_services' => 'Servicios Tecnológicos',
+    'technological_services_1' => 'Análisis físico-químico de suelos agrícolas - Laboratorio',
+    'technological_services_2' => 'Servicio de mecanización agrícola en campo',
+    'environmental_area' => 'Área Ambiental',
+    'environmental_area_1' => 'Producción de compost orgánico - bultos de 50 kg',
+    'environmental_area_2' => 'Comercialización de abono en bolsas de 5 kg',
+    'structure' => 'Estructura Organizacional',
+    'structure_1' => 'Subdirección',
+    'structure_2' => 'Coordinación de Formación',
+    'structure_3' => 'Coord. Apoyo Administrativo',
+    'structure_4' => 'Producción de Centro',
+    'structure_5' => 'Administración de Finca',
+    'structure_6' => 'Trabajadores de Campo',
+    'structure_7' => 'Apoyo Punto de Venta',
+];

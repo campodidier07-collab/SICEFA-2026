@@ -1,0 +1,13 @@
+{
+    "name": "PROCENTRO",
+    "alias": "procentro",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\PROCENTRO\\Providers\\PROCENTROServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

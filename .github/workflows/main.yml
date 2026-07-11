@@ -1,0 +1,106 @@
+name: Laravel Automatic Deployment (Mix + Composer)
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Recuperar el código del repositorio
+    - name: 🚚 Get repository code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    # 1.1 Detectar qué archivos cambiaron
+    - name: 🔍 Check changed files
+      id: changes
+      uses: dorny/paths-filter@v3
+      with:
+        filters: |
+          backend_deps:
+            - 'composer.json'
+            - 'composer.lock'
+          frontend_deps:
+            - 'package.json'
+            - 'package-lock.json'
+            - 'webpack.mix.js'
+            - 'resources/**'
+
+    # 2. Configurar la versión de PHP
+    - name: 🛠️ Set up PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.0'
+        extensions: mbstring, xml, ctype, iconv, mysql, zip
+
+    # 2.1 Caché de dependencias de Composer
+    - name: 💾 Cache Composer dependencies
+      uses: actions/cache@v4
+      with:
+        path: vendor
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer-
+
+    # 3. Instalar dependencias de Composer (SOLO si cambiaron los archivos de composer)
+    - name: 📦 Install Composer dependencies
+      if: steps.changes.outputs.backend_deps == 'true'
+      run: |
+        composer install --no-ansi --no-dev --no-interaction --no-plugins --no-progress --no-scripts --optimize-autoloader --ignore-platform-reqs
+
+    # 4. Configurar el entorno de Node.js (SOLO si cambiaron assets o npm)
+    - name: 🟢 Set up Node.js
+      if: steps.changes.outputs.frontend_deps == 'true'
+      uses: actions/setup-node@v4
+      with:
+        node-version: '16'
+
+    # 4.1 Caché de módulos de NPM
+    - name: 💾 Cache NPM dependencies
+      if: steps.changes.outputs.frontend_deps == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-
+
+    # 5. Instalar dependencias de NPM y compilar assets (SOLO si cambiaron assets o npm)
+    - name: ⚡ Install NPM and Compile Assets (Mix)
+      if: steps.changes.outputs.frontend_deps == 'true'
+      run: |
+        npm ci --prefer-offline --no-audit
+        npm run prod
+
+    # 6. Sincronización inteligente vía FTP a cPanel
+    - name: 📂 Sync files via FTP to cPanel
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        port: 21
+        local-dir: ./
+        state-name: .ftp-deploy-sync-state.json
+        dangerous-clean-html: false
+        max-parallel: 2 # <--- REDUCIDO A 2 PARA EVITAR EL FIREWALL DE HOSTGATOR
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/node_modules/**
+          **/vendor/**
+          **/storage/** # <--- NUEVO: Nunca subas el storage
+          **/bootstrap/cache/** # <--- NUEVO: Nunca subas la caché local
+          **/tests/**
+          .env
+          README.md
+          phpunit.xml
