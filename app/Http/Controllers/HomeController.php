@@ -36,26 +36,34 @@ class HomeController extends Controller
         }
 
         $apps = App::all();
-        $productiveunit = ProductiveUnit::where('name','=','Punto de venta')->pluck('id');
-        $warehouse = Warehouse::where('name','=','Punto de venta')->pluck('id');
-        $kind_of_purchase = KindOfPurchase::where('name','=','Producción de centro')->first();
-        $productiveunit_warehouse = ProductiveUnitWarehouse::where('productive_unit_id',$productiveunit)->where('warehouse_id',$warehouse)->pluck('id');
-        $category = Category::whereHas('elements.inventories', function ($query) use ($productiveunit_warehouse) {
-            $query->where('productive_unit_warehouse_id', $productiveunit_warehouse)->where('amount','>','0');
-        })->whereHas('elements', function ($query) use ($kind_of_purchase) {
-            $query->where('kind_of_purchase_id', $kind_of_purchase->id);
-        })->get();
-        
-        $inventory = Inventory::with('element.category')->where('productive_unit_warehouse_id', $productiveunit_warehouse)
-            ->whereHas('element', function ($query) use ($kind_of_purchase) {
-                $query->where('kind_of_purchase_id', $kind_of_purchase->id);
-            })
-            ->where('amount','>','0')
-            ->get()
-            ->unique('element_id');
-      
+        $productiveunit = ProductiveUnit::where('name', '=', 'Punto de venta')->value('id');
+        $warehouse = Warehouse::where('name', '=', 'Punto de venta')->value('id');
+        $kind_of_purchase = KindOfPurchase::where('name', '=', 'Producción de centro')->first();
 
-        $data = ['apps'=>$apps, 'inventories'=>$inventory, 'categories'=>$category];
+        $category = collect();
+        $inventory = collect();
+
+        if ($productiveunit && $warehouse && $kind_of_purchase) {
+            $productiveunit_warehouse = ProductiveUnitWarehouse::where('productive_unit_id', $productiveunit)->where('warehouse_id', $warehouse)->value('id');
+
+            if ($productiveunit_warehouse) {
+                $category = Category::whereHas('elements.inventories', function ($query) use ($productiveunit_warehouse) {
+                    $query->where('productive_unit_warehouse_id', $productiveunit_warehouse)->where('amount', '>', '0');
+                })->whereHas('elements', function ($query) use ($kind_of_purchase) {
+                    $query->where('kind_of_purchase_id', $kind_of_purchase->id);
+                })->get();
+
+                $inventory = Inventory::with('element.category')->where('productive_unit_warehouse_id', $productiveunit_warehouse)
+                    ->whereHas('element', function ($query) use ($kind_of_purchase) {
+                        $query->where('kind_of_purchase_id', $kind_of_purchase->id);
+                    })
+                    ->where('amount', '>', '0')
+                    ->get()
+                    ->unique('element_id');
+            }
+        }
+
+        $data = ['apps' => $apps, 'inventories' => $inventory, 'categories' => $category];
         return view('welcome', $data);
     }
 
@@ -82,9 +90,7 @@ class HomeController extends Controller
         }
 
         $apps = App::all();
-        $data = ['apps'=>$apps];
+        $data = ['apps' => $apps];
         return view('home', $data);
     }
-
-
 }
