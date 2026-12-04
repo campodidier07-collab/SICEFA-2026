@@ -40,7 +40,7 @@ class RolesTableSeeder extends Seeder
         $user_official = User::where('nickname','Bonilla')->first(); // Usuario Administrador (Juan Diego Bonilla Aroca)
 
         // Asignación de ROLES para los USUARIOS de la aplicación PQRS (Sincronización de las relaciones sin eliminar las relaciones existentes)
-        $user_tracking->roles()->syncWithoutDetaching([$rol_tracking->id]);
-        $user_official->roles()->syncWithoutDetaching([$rol_official->id]);
+        if ($user_tracking) $user_tracking->roles()->syncWithoutDetaching([$rol_tracking->id]);
+        if ($user_official) $user_official->roles()->syncWithoutDetaching([$rol_official->id]);
     }
 }
